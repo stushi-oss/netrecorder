@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">netrecorder</string>
+
+    <string name="about_title">关于 %1$s</string>
+    <string name="about_application">应用</string>
+    <string name="about_version">版本</string>
+    <string name="about_installation">安装包</string>
+    <string name="about_distribution">发行版本</string>
+    <string name="about_distribution_internal">开发构建（debug 签名）</string>
+    <string name="about_distribution_release">GitHub Early Preview（生产签名）</string>
+    <string name="about_build_note_debug">%1$s %2$s · 开发构建，使用 debug 签名。</string>
+    <string name="about_build_note_release">%1$s %2$s · 首个 GitHub Early Preview · GPLv3 开源软件 · 生产签名。</string>
+
+    <string name="about_license_title">许可证与源码</string>
+    <string name="about_license_label">许可证</string>
+    <string name="about_license">GNU General Public License v3.0（GPLv3）</string>
+    <string name="about_source_label">项目源码</string>
+    <string name="about_source_url" translatable="false">https://github.com/stushi-oss/netrecorder</string>
+    <string name="about_upstream_label">上游项目</string>
+    <string name="about_upstream">Traffic Light（leekleak/traffic-light）</string>
+    <string name="about_upstream_note">netrecorder 基于 Traffic Light 并延续其 GPLv3 开源归属；本版本是独立发行的修改版。本程序不提供任何担保，完整条款见随附 LICENSE 与 THIRD_PARTY_NOTICES。</string>
+
+    <string name="widget_preview_eyebrow">netrecorder · 今日流量</string>
+    <string name="widget_label_2x2">netrecorder · 今日流量 · 2×2</string>
+    <string name="widget_label_4x2">netrecorder · 今日流量 · 4×2</string>
+    <string name="widget_label_4x4">netrecorder · 今日流量 · 4×4</string>
+    <string name="widget_description_2x2">netrecorder 紧凑查看今日设备总量、蜂窝与 Wi‑Fi 用量</string>
+    <string name="widget_description_4x2">netrecorder 横向查看今日设备总量、蜂窝与 Wi‑Fi 用量</string>
+    <string name="widget_description_4x4">netrecorder 宽裕排版查看今日设备总量、蜂窝与 Wi‑Fi 用量</string>
+</resources>

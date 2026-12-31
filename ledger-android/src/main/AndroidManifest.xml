@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Usage Access authorizes traffic observation. Package visibility is a
+         separate, sensitive product decision documented below. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Product decision: broaden installed-package enumeration so silent and
+         service-only applications can receive ordinary per-UID attribution.
+         This is a sensitive package-visibility permission. It does not grant
+         Usage Access, network access, or approval under store/privacy policy. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!-- WorkManager's runtime manifest declares foreground service capability.
+         This module never enqueues foreground or expedited work. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:node="remove" />
+    <application>
+        <!-- This layer only enqueues non-expedited, unconstrained work. Strip
+             WorkManager's optional foreground service component as well. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            tools:node="remove" />
+    </application>
+</manifest>

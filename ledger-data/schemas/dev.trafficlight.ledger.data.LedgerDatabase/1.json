@@ -1,0 +1,1119 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "0a4cc2a2db120722405d2d206a0e255e",
+    "entities": [
+      {
+        "tableName": "ledger_meta",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ledgerId` TEXT NOT NULL, `enabledAtUtc` INTEGER NOT NULL, `zoneId` TEXT NOT NULL, `rulesVersion` INTEGER NOT NULL, `schemaVersion` INTEGER NOT NULL, `weekStart` TEXT NOT NULL, PRIMARY KEY(`ledgerId`))",
+        "fields": [
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabledAtUtc",
+            "columnName": "enabledAtUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zoneId",
+            "columnName": "zoneId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rulesVersion",
+            "columnName": "rulesVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "weekStart",
+            "columnName": "weekStart",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "ledgerId"
+          ]
+        }
+      },
+      {
+        "tableName": "ledger_submission",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`submissionId` TEXT NOT NULL, `ledgerId` TEXT NOT NULL, `recordClass` TEXT NOT NULL, `fingerprint` TEXT NOT NULL, `observedAtUtc` INTEGER NOT NULL, `trigger` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `sourceStatus` TEXT NOT NULL, `coverageStatus` TEXT NOT NULL, `errorSummary` TEXT, `revisionId` TEXT, PRIMARY KEY(`submissionId`))",
+        "fields": [
+          {
+            "fieldPath": "submissionId",
+            "columnName": "submissionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordClass",
+            "columnName": "recordClass",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fingerprint",
+            "columnName": "fingerprint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedAtUtc",
+            "columnName": "observedAtUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trigger",
+            "columnName": "trigger",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceStatus",
+            "columnName": "sourceStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "coverageStatus",
+            "columnName": "coverageStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorSummary",
+            "columnName": "errorSummary",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "revisionId",
+            "columnName": "revisionId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "submissionId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_ledger_submission_ledgerId_recordClass_fingerprint",
+            "unique": true,
+            "columnNames": [
+              "ledgerId",
+              "recordClass",
+              "fingerprint"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ledger_submission_ledgerId_recordClass_fingerprint` ON `${TABLE_NAME}` (`ledgerId`, `recordClass`, `fingerprint`)"
+          },
+          {
+            "name": "index_ledger_submission_revisionId",
+            "unique": true,
+            "columnNames": [
+              "revisionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_ledger_submission_revisionId` ON `${TABLE_NAME}` (`revisionId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "capture_attempt",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`attemptId` TEXT NOT NULL, `ledgerId` TEXT NOT NULL, `recordClass` TEXT NOT NULL, `fingerprint` TEXT NOT NULL, `observedAtUtc` INTEGER NOT NULL, `trigger` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `sourceStatus` TEXT NOT NULL, `coverageStatus` TEXT NOT NULL, `errorSummary` TEXT, `submissionId` TEXT, PRIMARY KEY(`attemptId`), FOREIGN KEY(`submissionId`) REFERENCES `ledger_submission`(`submissionId`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "attemptId",
+            "columnName": "attemptId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordClass",
+            "columnName": "recordClass",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fingerprint",
+            "columnName": "fingerprint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedAtUtc",
+            "columnName": "observedAtUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trigger",
+            "columnName": "trigger",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceStatus",
+            "columnName": "sourceStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "coverageStatus",
+            "columnName": "coverageStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorSummary",
+            "columnName": "errorSummary",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "submissionId",
+            "columnName": "submissionId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "attemptId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_attempt_claim",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "recordClass",
+              "fingerprint"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attempt_claim` ON `${TABLE_NAME}` (`ledgerId`, `recordClass`, `fingerprint`)"
+          },
+          {
+            "name": "index_attempt_time",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "observedAtUtc"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attempt_time` ON `${TABLE_NAME}` (`ledgerId`, `observedAtUtc`)"
+          },
+          {
+            "name": "index_attempt_submission",
+            "unique": false,
+            "columnNames": [
+              "submissionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attempt_submission` ON `${TABLE_NAME}` (`submissionId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "ledger_submission",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "submissionId"
+            ],
+            "referencedColumns": [
+              "submissionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "cell_revision",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`revisionId` TEXT NOT NULL, `submissionId` TEXT NOT NULL, `ledgerId` TEXT NOT NULL, `recordClass` TEXT NOT NULL, `grain` TEXT NOT NULL, `startUtc` INTEGER NOT NULL, `endUtcExclusive` INTEGER NOT NULL, `ledgerDayEpochDay` INTEGER NOT NULL, `transport` TEXT NOT NULL, `observedAtUtc` INTEGER NOT NULL, `trigger` TEXT NOT NULL, `durationMs` INTEGER NOT NULL, `sourceStatus` TEXT NOT NULL, `coverageStatus` TEXT NOT NULL, `deviceTxBytes` INTEGER, `deviceRxBytes` INTEGER, `componentTxBytes` TEXT, `componentRxBytes` TEXT, `differenceTxBytes` TEXT, `differenceRxBytes` TEXT, `consistency` TEXT NOT NULL, `errorSummary` TEXT, `state` TEXT NOT NULL, `conflictReason` TEXT, PRIMARY KEY(`revisionId`), FOREIGN KEY(`submissionId`) REFERENCES `ledger_submission`(`submissionId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "revisionId",
+            "columnName": "revisionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "submissionId",
+            "columnName": "submissionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordClass",
+            "columnName": "recordClass",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grain",
+            "columnName": "grain",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startUtc",
+            "columnName": "startUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcExclusive",
+            "columnName": "endUtcExclusive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerDayEpochDay",
+            "columnName": "ledgerDayEpochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transport",
+            "columnName": "transport",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedAtUtc",
+            "columnName": "observedAtUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trigger",
+            "columnName": "trigger",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceStatus",
+            "columnName": "sourceStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "coverageStatus",
+            "columnName": "coverageStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceTxBytes",
+            "columnName": "deviceTxBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deviceRxBytes",
+            "columnName": "deviceRxBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "componentTxBytes",
+            "columnName": "componentTxBytes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "componentRxBytes",
+            "columnName": "componentRxBytes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "differenceTxBytes",
+            "columnName": "differenceTxBytes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "differenceRxBytes",
+            "columnName": "differenceRxBytes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "consistency",
+            "columnName": "consistency",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "errorSummary",
+            "columnName": "errorSummary",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "conflictReason",
+            "columnName": "conflictReason",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "revisionId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_cell_revision_submissionId",
+            "unique": true,
+            "columnNames": [
+              "submissionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_cell_revision_submissionId` ON `${TABLE_NAME}` (`submissionId`)"
+          },
+          {
+            "name": "index_cell_revision_cell",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "grain",
+              "startUtc",
+              "endUtcExclusive",
+              "transport"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cell_revision_cell` ON `${TABLE_NAME}` (`ledgerId`, `grain`, `startUtc`, `endUtcExclusive`, `transport`)"
+          },
+          {
+            "name": "index_cell_revision_day",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "ledgerDayEpochDay",
+              "grain",
+              "transport"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cell_revision_day` ON `${TABLE_NAME}` (`ledgerId`, `ledgerDayEpochDay`, `grain`, `transport`)"
+          },
+          {
+            "name": "index_cell_revision_state",
+            "unique": false,
+            "columnNames": [
+              "state"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_cell_revision_state` ON `${TABLE_NAME}` (`state`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "ledger_submission",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "submissionId"
+            ],
+            "referencedColumns": [
+              "submissionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "component_bytes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`revisionId` TEXT NOT NULL, `componentOrdinal` INTEGER NOT NULL, `rawUid` INTEGER NOT NULL, `txBytes` INTEGER NOT NULL, `rxBytes` INTEGER NOT NULL, PRIMARY KEY(`revisionId`, `componentOrdinal`), FOREIGN KEY(`revisionId`) REFERENCES `cell_revision`(`revisionId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "revisionId",
+            "columnName": "revisionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "componentOrdinal",
+            "columnName": "componentOrdinal",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawUid",
+            "columnName": "rawUid",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "txBytes",
+            "columnName": "txBytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rxBytes",
+            "columnName": "rxBytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "revisionId",
+            "componentOrdinal"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_component_revision_uid",
+            "unique": false,
+            "columnNames": [
+              "revisionId",
+              "rawUid"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_component_revision_uid` ON `${TABLE_NAME}` (`revisionId`, `rawUid`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "cell_revision",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisionId"
+            ],
+            "referencedColumns": [
+              "revisionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "attribution",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`revisionId` TEXT NOT NULL, `rawUid` INTEGER NOT NULL, `kind` TEXT NOT NULL, `status` TEXT NOT NULL, `subjectId` TEXT, `detail` TEXT, PRIMARY KEY(`revisionId`, `rawUid`), FOREIGN KEY(`revisionId`) REFERENCES `cell_revision`(`revisionId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "revisionId",
+            "columnName": "revisionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawUid",
+            "columnName": "rawUid",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectId",
+            "columnName": "subjectId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "detail",
+            "columnName": "detail",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "revisionId",
+            "rawUid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_attribution_subject",
+            "unique": false,
+            "columnNames": [
+              "subjectId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attribution_subject` ON `${TABLE_NAME}` (`subjectId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "cell_revision",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisionId"
+            ],
+            "referencedColumns": [
+              "revisionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "coverage_gap",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`gapId` TEXT NOT NULL, `ledgerId` TEXT NOT NULL, `startUtc` INTEGER NOT NULL, `endUtcExclusive` INTEGER NOT NULL, `transport` TEXT NOT NULL, `reason` TEXT NOT NULL, `mayBeRecoveredBySystem` INTEGER NOT NULL, `observedAtUtc` INTEGER NOT NULL, `submissionId` TEXT, PRIMARY KEY(`gapId`), FOREIGN KEY(`submissionId`) REFERENCES `ledger_submission`(`submissionId`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "gapId",
+            "columnName": "gapId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startUtc",
+            "columnName": "startUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcExclusive",
+            "columnName": "endUtcExclusive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transport",
+            "columnName": "transport",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mayBeRecoveredBySystem",
+            "columnName": "mayBeRecoveredBySystem",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedAtUtc",
+            "columnName": "observedAtUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "submissionId",
+            "columnName": "submissionId",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "gapId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_gap_window",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "startUtc",
+              "endUtcExclusive",
+              "transport"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_gap_window` ON `${TABLE_NAME}` (`ledgerId`, `startUtc`, `endUtcExclusive`, `transport`)"
+          },
+          {
+            "name": "index_gap_submission",
+            "unique": false,
+            "columnNames": [
+              "submissionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_gap_submission` ON `${TABLE_NAME}` (`submissionId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "ledger_submission",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "submissionId"
+            ],
+            "referencedColumns": [
+              "submissionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "app_identity",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`subjectId` TEXT NOT NULL, `kind` TEXT NOT NULL, `androidUserId` INTEGER, `stableKey` TEXT NOT NULL, PRIMARY KEY(`subjectId`))",
+        "fields": [
+          {
+            "fieldPath": "subjectId",
+            "columnName": "subjectId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kind",
+            "columnName": "kind",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "androidUserId",
+            "columnName": "androidUserId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stableKey",
+            "columnName": "stableKey",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "subjectId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_app_identity_stableKey_kind",
+            "unique": true,
+            "columnNames": [
+              "stableKey",
+              "kind"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_app_identity_stableKey_kind` ON `${TABLE_NAME}` (`stableKey`, `kind`)"
+          }
+        ]
+      },
+      {
+        "tableName": "installation_epoch",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`epochId` TEXT NOT NULL, `subjectId` TEXT NOT NULL, `androidUserId` INTEGER NOT NULL, `rawUid` INTEGER NOT NULL, `validFromUtc` INTEGER NOT NULL, `validUntilUtcExclusive` INTEGER, `mappingRevision` INTEGER NOT NULL, PRIMARY KEY(`epochId`), FOREIGN KEY(`subjectId`) REFERENCES `app_identity`(`subjectId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "epochId",
+            "columnName": "epochId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectId",
+            "columnName": "subjectId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "androidUserId",
+            "columnName": "androidUserId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawUid",
+            "columnName": "rawUid",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "validFromUtc",
+            "columnName": "validFromUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "validUntilUtcExclusive",
+            "columnName": "validUntilUtcExclusive",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "mappingRevision",
+            "columnName": "mappingRevision",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "epochId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_epoch_subject",
+            "unique": false,
+            "columnNames": [
+              "subjectId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_epoch_subject` ON `${TABLE_NAME}` (`subjectId`)"
+          },
+          {
+            "name": "index_epoch_uid",
+            "unique": false,
+            "columnNames": [
+              "androidUserId",
+              "rawUid",
+              "validFromUtc",
+              "validUntilUtcExclusive"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_epoch_uid` ON `${TABLE_NAME}` (`androidUserId`, `rawUid`, `validFromUtc`, `validUntilUtcExclusive`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "app_identity",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "subjectId"
+            ],
+            "referencedColumns": [
+              "subjectId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "presentation_snapshot",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`snapshotId` TEXT NOT NULL, `subjectId` TEXT NOT NULL, `observedAtUtc` INTEGER NOT NULL, `label` TEXT NOT NULL, `iconKey` TEXT, PRIMARY KEY(`snapshotId`), FOREIGN KEY(`subjectId`) REFERENCES `app_identity`(`subjectId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "snapshotId",
+            "columnName": "snapshotId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "subjectId",
+            "columnName": "subjectId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observedAtUtc",
+            "columnName": "observedAtUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "label",
+            "columnName": "label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "iconKey",
+            "columnName": "iconKey",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "snapshotId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_snapshot_subject_time",
+            "unique": false,
+            "columnNames": [
+              "subjectId",
+              "observedAtUtc"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_snapshot_subject_time` ON `${TABLE_NAME}` (`subjectId`, `observedAtUtc`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "app_identity",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "subjectId"
+            ],
+            "referencedColumns": [
+              "subjectId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "canonical_cell",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ledgerId` TEXT NOT NULL, `grain` TEXT NOT NULL, `startUtc` INTEGER NOT NULL, `endUtcExclusive` INTEGER NOT NULL, `transport` TEXT NOT NULL, `revisionId` TEXT NOT NULL, `ledgerDayEpochDay` INTEGER NOT NULL, `sealedAtUtc` INTEGER, PRIMARY KEY(`ledgerId`, `grain`, `startUtc`, `endUtcExclusive`, `transport`), FOREIGN KEY(`revisionId`) REFERENCES `cell_revision`(`revisionId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grain",
+            "columnName": "grain",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startUtc",
+            "columnName": "startUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcExclusive",
+            "columnName": "endUtcExclusive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transport",
+            "columnName": "transport",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revisionId",
+            "columnName": "revisionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerDayEpochDay",
+            "columnName": "ledgerDayEpochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sealedAtUtc",
+            "columnName": "sealedAtUtc",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "ledgerId",
+            "grain",
+            "startUtc",
+            "endUtcExclusive",
+            "transport"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_canonical_cell_revisionId",
+            "unique": true,
+            "columnNames": [
+              "revisionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_canonical_cell_revisionId` ON `${TABLE_NAME}` (`revisionId`)"
+          },
+          {
+            "name": "index_canonical_window",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "startUtc",
+              "endUtcExclusive"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_canonical_window` ON `${TABLE_NAME}` (`ledgerId`, `startUtc`, `endUtcExclusive`)"
+          },
+          {
+            "name": "index_canonical_day",
+            "unique": false,
+            "columnNames": [
+              "ledgerId",
+              "ledgerDayEpochDay",
+              "transport"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_canonical_day` ON `${TABLE_NAME}` (`ledgerId`, `ledgerDayEpochDay`, `transport`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "cell_revision",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisionId"
+            ],
+            "referencedColumns": [
+              "revisionId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "provisional_cell",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ledgerId` TEXT NOT NULL, `grain` TEXT NOT NULL, `startUtc` INTEGER NOT NULL, `endUtcExclusive` INTEGER NOT NULL, `transport` TEXT NOT NULL, `revisionId` TEXT NOT NULL, `ledgerDayEpochDay` INTEGER NOT NULL, PRIMARY KEY(`ledgerId`, `grain`, `startUtc`, `endUtcExclusive`, `transport`), FOREIGN KEY(`revisionId`) REFERENCES `cell_revision`(`revisionId`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "ledgerId",
+            "columnName": "ledgerId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "grain",
+            "columnName": "grain",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startUtc",
+            "columnName": "startUtc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endUtcExclusive",
+            "columnName": "endUtcExclusive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "transport",
+            "columnName": "transport",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "revisionId",
+            "columnName": "revisionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledgerDayEpochDay",
+            "columnName": "ledgerDayEpochDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "ledgerId",
+            "grain",
+            "startUtc",
+            "endUtcExclusive",
+            "transport"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_provisional_cell_revisionId",
+            "unique": true,
+            "columnNames": [
+              "revisionId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_provisional_cell_revisionId` ON `${TABLE_NAME}` (`revisionId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "cell_revision",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "revisionId"
+            ],
+            "referencedColumns": [
+              "revisionId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0a4cc2a2db120722405d2d206a0e255e')"
+    ]
+  }
+}

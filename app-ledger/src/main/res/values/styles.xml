@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only the pre-Compose launch window uses these colors. Compose follows
+         the system theme and Material You colors after the first frame. -->
+    <style name="Theme.TrafficLedger" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#FEF7FF</item>
+        <item name="android:colorAccent">#6750A4</item>
+    </style>
+</resources>

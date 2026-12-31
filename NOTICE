@@ -1,0 +1,41 @@
+netrecorder
+===========
+
+Copyright (C) 2026 netrecorder contributors
+
+netrecorder is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License, or (at your option) any later version
+where the applicable file permits it. The project as a whole is distributed
+under GPLv3; the complete license text is in LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See LICENSE for the full warranty disclaimer.
+
+Upstream and modification notice
+--------------------------------
+
+netrecorder is an independently branded, modified distribution derived from
+Traffic Light <https://github.com/leekleak/traffic-light>. Traffic Light and
+its contributions remain Copyright their respective authors and contributors
+and are licensed under GNU GPLv3. The upstream project's license is preserved
+in LICENSE.
+
+The public netrecorder tree contains the ledger model/data/Android layers and
+the netrecorder application, with release branding, privacy and build changes
+made for this distribution. It intentionally retains only the modules needed
+for netrecorder. Upstream components not retained remain part of the upstream
+project and do not change the licence or attribution of material here.
+
+Third-party components
+----------------------
+
+netrecorder uses open-source AndroidX/Jetpack and Kotlin libraries. They remain
+the property of their respective copyright holders and are used under their
+own licenses. Direct dependencies, build tools and their licenses are listed in
+THIRD_PARTY_NOTICES.md. Nothing in this notice limits rights granted by GPLv3
+or by a third party's license.
+
+Source for this distribution: <https://github.com/stushi-oss/netrecorder>
+Upstream source: <https://github.com/leekleak/traffic-light>

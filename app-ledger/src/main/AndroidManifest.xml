@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- No permission is declared here. Production permissions come only from
+         :ledger-android (Usage Access, package visibility and WorkManager). -->
+    <!-- AndroidX Core contributes a self-signature permission solely to guard
+         non-exported dynamic receivers. The product accepts only the five
+         audited permissions below, so remove that optional library entry. -->
+    <permission
+        android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
+    <uses-permission
+        android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
+    <application
+        android:name=".TrafficLightApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_netrecorder_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_netrecorder_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TrafficLedger"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="unspecified"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver
+            android:name=".widget.TrafficWidget2x2Receiver"
+            android:exported="true"
+            android:label="@string/widget_label_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/traffic_widget_2x2_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.TrafficWidget4x2Receiver"
+            android:exported="true"
+            android:label="@string/widget_label_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/traffic_widget_4x2_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.TrafficWidget4x4Receiver"
+            android:exported="true"
+            android:label="@string/widget_label_4x4">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/traffic_widget_4x4_info" />
+        </receiver>
+    </application>
+</manifest>

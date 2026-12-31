@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/traffic_widget_preview_surface"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_netrecorder_monochrome"
+            android:tint="#6750A4" />
+        <TextView style="@style/TrafficWidgetPreviewEyebrow" android:layout_marginStart="5dp" android:text="@string/widget_preview_eyebrow" />
+    </LinearLayout>
+    <TextView style="@style/TrafficWidgetPreviewTotal" android:text="1.2 GB" android:textSize="25sp" />
+    <TextView style="@style/TrafficWidgetPreviewMetric" android:text="蜂窝  420 MB" android:textColor="#3F67C8" />
+    <TextView style="@style/TrafficWidgetPreviewMetric" android:text="Wi‑Fi  820 MB" android:textColor="#167F67" />
+    <TextView style="@style/TrafficWidgetPreviewStatus" android:text="含今日临时 · 10:30" />
+</LinearLayout>

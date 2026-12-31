@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/traffic_widget_preview_surface"
+    android:gravity="top"
+    android:orientation="vertical"
+    android:padding="20dp">
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_netrecorder_monochrome"
+            android:tint="#6750A4" />
+        <TextView style="@style/TrafficWidgetPreviewEyebrow" android:layout_marginStart="8dp" android:text="@string/widget_preview_eyebrow" android:textSize="15sp" />
+    </LinearLayout>
+    <TextView style="@style/TrafficWidgetPreviewTotal" android:text="1.2 GB" android:textSize="36sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="10dp" />
+    <TextView style="@style/TrafficWidgetPreviewMetric" android:text="蜂窝  420 MB" android:textColor="#3F67C8" android:textSize="16sp" />
+    <TextView style="@style/TrafficWidgetPreviewMetric" android:text="Wi‑Fi  820 MB" android:textColor="#167F67" android:textSize="16sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="8dp" />
+    <TextView style="@style/TrafficWidgetPreviewStatus" android:text="含今日临时 · 部分数据" android:textSize="12sp" />
+    <TextView style="@style/TrafficWidgetPreviewStatus" android:text="更新于 10:30" android:textSize="12sp" />
+</LinearLayout>
